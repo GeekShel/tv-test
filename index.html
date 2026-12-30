@@ -1,7 +1,22 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>TV browser test</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c1714">
-<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#0c1714;color:#f4ead2;font-family:sans-serif}body.tv #P,body.phone #T{display:none}
-#T{height:100vh;padding:4vh 4vw;display:flex;font-size:1.9vw;line-height:1.35;position:relative;overflow:hidden}#qr{width:80vh;height:80vh;max-width:48vw;max-height:48vw;background:#fff;flex:none;margin-right:4vw}#qr svg{width:100%;height:100%;display:block}h1{font-size:3vw;margin:0 0 2vh}#say{font-size:2.6vw;color:#e9c46a;margin:0 0 3vh}#who{list-style:none;padding:0;margin:0 0 3vh}#ball{width:3.4vw;height:3.4vw;border-radius:50%;background:#e9c46a;transition:transform .15s}#facts{position:absolute;left:4vw;right:4vw;bottom:2.5vh;font-size:1.15vw;color:#a9b8ae}#typed{font-size:1.4vw;width:100%;padding:.6vw;margin-top:3vh;background:#13241f;color:#f4ead2;border:1px solid #3b524a}#gl{position:absolute;right:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.02}
-#P{max-width:520px;margin:0 auto;padding:22px 18px 40px;font-size:18px;line-height:1.45}#P h1{font-size:28px}button{display:block;width:100%;min-height:58px;font:700 19px sans-serif;border:0;border-radius:14px;background:#e9c46a;color:#1a1206;margin:0 0 14px}button.soft{background:#24433a;color:#f4ead2}video{width:100%;border-radius:14px;margin-bottom:14px;background:#000}#psay{font-size:22px;font-weight:700;color:#e9c46a}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#13241f;border-radius:12px;padding:12px}</style></head><body>
-<div id="T"><div id="qr"></div><div style="min-width:0;flex:1"><h1>TV browser test</h1><p id="say">Checking this TV...</p><ul id="who"></ul><div id="ball"></div><input id="typed" placeholder="Only if scanning fails: paste the phone’s reply here" autocomplete="off"></div><div id="facts"></div><div id="gl"></div></div>
-<div id="P"><h1>TV browser test</h1><p>Open this same page on the TV. Both need the same Wi-Fi.</p><video id="video" hidden muted playsinline></video><p id="psay" role="status"></p><button id="scan">Scan the TV</button><button id="press" hidden>Press me, watch the TV</button><div id="result" hidden><button id="copy" class="soft">Copy the results</button><div id="backup" hidden><p>Backup: copy this reply and paste it into the box on the TV, with the keyboard of the SmartThings remote.</p><button id="copy2" class="soft">Copy the reply</button><pre id="reply"></pre></div><pre id="text"></pre></div><p style="font-size:14px;color:#a9b8ae">Created by ShelGeek. A test only.</p></div>
-<script src="jsqr.js"></script><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>T&amp;T TV test</title>
+<meta name="description" content="Buy it. Build it. Steal it. A property board game with crime cards for 2 to 6 players, with the board on a TV and the phones as controls. A test version."><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#0c1714">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/game.css"><link rel="modulepreload" href="lib/three.js">
+<script>/* the intro plays each time the game is opened, not when the same page loads again. */
+try{if(/[?&]tv\b/.test(location.search)||/Tizen|SMART-TV|SmartTV/i.test(navigator.userAgent))throw 0;const n=performance.getEntriesByType('navigation')[0]?.type;if(!/\.github\.io$/.test(location.hostname)||n!=='reload'&&n!=='back_forward'){document.documentElement.classList.add('opening');document.querySelector('meta[name=theme-color]').content='#080b18'}}catch{}</script></head><body>
+<div id="intro"></div>
+<p id="load">Setting up the board</p>
+<div id="view"></div>
+<main id="front" hidden></main>
+<main id="table" hidden>
+  <div id="who"></div>
+  <div id="board"></div>
+  <div id="over3"><button type="button" id="fit" class="pill" hidden>Whole board</button><button type="button" id="skip" class="pill light" hidden>Skip</button></div>
+  <section id="panel" aria-live="polite"><div class="bar"><p id="say"></p><button type="button" id="zoom" class="b small soft">Zoom in</button><button type="button" id="menu" class="b small soft">Menu</button></div><div id="do"></div></section>
+</main>
+<div id="wait" hidden><p>Setting out the 3D board</p><div class="meter"><i id="bar"></i></div><button type="button" id="useflat" class="b" hidden>Play on the flat board</button></div>
+<script type="module" src="js/intro/open.js"></script>
+<script type="module" src="js/main.js"></script>
+</body></html>
